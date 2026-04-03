@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Onboarding OS Pro</title>
+  <style>
+    :root {
+      --bg: #07101f;
+      --bg-2: #0a1327;
+      --panel: rgba(14, 24, 46, 0.92);
+      --panel-2: rgba(18, 30, 58, 0.95);
+      --panel-3: rgba(11, 19, 38, 0.98);
+      --border: rgba(124, 156, 255, 0.18);
+      --border-strong: rgba(124, 156, 255, 0.35);
+      --text: #eef4ff;
+      --muted: #9fb2db;
+      --accent: #8aa8ff;
+      --accent-2: #80f4df;
+      --accent-3: #ffd37d;
+      --success: #8ff0b6;
+      --danger: #ff9ab0;
+      --warning: #ffd98e;
+      --shadow: 0 18px 60px rgba(0,0,0,.34);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 12px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(124,156,255,.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(128,244,223,.08), transparent 22%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; }
+    .app {
+      width: min(1480px, calc(100vw - 24px));
+      margin: 18px auto 28px;
+    }
+    .shell {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .sidebar,
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .sidebar {
+      padding: 18px;
+      position: sticky;
+      top: 16px;
+    }
+    .brand {
+      padding: 10px 8px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      margin-bottom: 14px;
+    }
+    .brand .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-2);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-weight: 800;
+    }
+    .brand h1 {
+      margin: 10px 0 8px;
+      font-size: 28px;
+      line-height: 1.02;
+      letter-spacing: -.04em;
+    }
+    .brand p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    .nav-title {
+      margin: 18px 8px 10px;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-weight: 800;
+    }
+    .nav {
+      display: grid;
+      gap: 8px;
+    }
+    .nav button {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: rgba(255,255,255,.025);
+      color: var(--text);
+      cursor: pointer;
+      transition: .18s ease;
+    }
+    .nav button:hover { border-color: var(--border); background: rgba(255,255,255,.04); }
+    .nav button.active {
+      background: linear-gradient(135deg, rgba(124,156,255,.18), rgba(128,244,223,.08));
+      border-color: var(--border-strong);
+    }
+    .nav button .small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 5px;
+    }
+    .side-block {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.05);
+    }
+    .side-block h4 { margin: 0 0 8px; font-size: 14px; }
+    .side-block ul { margin: 0; padding-left: 18px; color: var(--muted); line-height: 1.6; font-size: 13px; }
+    .content { display: grid; gap: 18px; }
+    .hero {
+      padding: 24px;
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(124,156,255,.18), transparent 30%),
+        radial-gradient(circle at 0% 100%, rgba(128,244,223,.10), transparent 32%),
+        linear-gradient(180deg, rgba(19,31,60,.96), rgba(10,18,37,.98));
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -60px -60px auto;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,156,255,.18), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .hero h2 {
+      margin: 8px 0 10px;
+      font-size: clamp(34px, 4.2vw, 54px);
+      line-height: .95;
+      letter-spacing: -.06em;
+      max-width: 760px;
+    }
+    .hero p {
+      max-width: 760px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 15px;
+      cursor: pointer;
+      transition: .18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--border-strong); }
+    .btn.primary {
+      border: none;
+      background: linear-gradient(135deg, var(--accent), #6c89ee 65%, #8acff2 100%);
+      color: #07112f;
+      font-weight: 800;
+    }
+    .btn.success {
+      border: none;
+      background: linear-gradient(135deg, #84f0ca, #a7ffde);
+      color: #063225;
+      font-weight: 800;
+    }
+    .btn.ghost { background: rgba(255,255,255,.04); }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .hero-card,
+    .panel {
+      padding: 18px;
+    }
+    .hero-card {
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 18px;
+      background: rgba(255,255,255,.03);
+    }
+    .hero-card h3,
+    .panel h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      letter-spacing: -.02em;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .step {
+      background: rgba(6, 12, 25, .55);
+      border: 1px solid rgba(255,255,255,.05);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .step .num {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      align-items: center;
+      justify-content: center;
+      background: rgba(124,156,255,.18);
+      color: #d6e0ff;
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .muted { color: var(--muted); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 12px;
+    }
+    .metric {
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(20,31,60,.95), rgba(12,21,41,.96));
+      border: 1px solid var(--border);
+    }
+    .metric .label {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .metric .value {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -.05em;
+    }
+    .metric .small {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      letter-spacing: -.04em;
+    }
+    .section-head p { margin: 0; color: var(--muted); }
+    .kpis-grid,
+    .split,
+    .three-col,
+    .two-col,
+    .form-grid,
+    .form-grid-3 {
+      display: grid;
+      gap: 12px;
+    }
+    .split { grid-template-columns: 1.15fr .85fr; }
+    .three-col { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .two-col, .form-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .form-grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .stack { display: grid; gap: 12px; }
+    .surface {
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(255,255,255,.05);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .surface h4 { margin: 0 0 8px; font-size: 15px; }
+    .list { display: grid; gap: 10px; }
+    .mini-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.05);
+      border-radius: 14px;
+    }
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      background: #0d1730;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 14px;
+      padding: 12px 12px;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--border-strong); }
+    .textarea { min-height: 112px; resize: vertical; }
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 18px;
+      background: rgba(7, 13, 27, .55);
+    }
+    table {
+      width: 100%;
+      min-width: 1040px;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 13px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: rgba(11, 18, 36, 0.96);
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    tr:hover td { background: rgba(255,255,255,.02); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid rgba(255,255,255,.07);
+      white-space: nowrap;
+    }
+    .stage-Lead { background: rgba(159,176,229,.12); color: #dbe3ff; }
+    .stage-Payment-Sent { background: rgba(255,211,124,.14); color: #ffebb4; }
+    .stage-Paid { background: rgba(143,240,182,.14); color: #c1ffd8; }
+    .stage-Intake, .stage-Kickoff { background: rgba(124,156,255,.14); color: #d2deff; }
+    .stage-Active { background: rgba(128,244,223,.14); color: #d4fff8; }
+    .stage-Completed { background: rgba(175,255,208,.14); color: #d4ffe4; }
+    .priority-hot { color: var(--danger); }
+    .priority-warm { color: var(--warning); }
+    .priority-calm { color: var(--success); }
+    .kanban {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(220px, 1fr));
+      gap: 12px;
+      overflow: auto;
+      padding-bottom: 4px;
+    }
+    .kanban-col {
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(255,255,255,.05);
+      border-radius: 18px;
+      padding: 12px;
+      min-height: 320px;
+    }
+    .kanban-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .kanban-card {
+      background: rgba(5, 10, 22, .62);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .kanban-card:last-child { margin-bottom: 0; }
+    .card-actions, .actions, .pill-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tiny {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .template-box {
+      background: #081124;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 16px;
+      padding: 14px;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #dbe7ff;
+    }
+    .timeline {
+      display: grid;
+      gap: 10px;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.02);
+      border: 1px solid rgba(255,255,255,.05);
+    }
+    .timeline-item .time {
+      color: var(--accent-3);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: .03em;
+    }
+    .notice {
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      background: rgba(124,156,255,.08);
+      border-radius: 12px;
+      color: #d8e3ff;
+    }
+    dialog {
+      border: none;
+      padding: 0;
+      width: min(1020px, calc(100vw - 20px));
+      background: transparent;
+    }
+    dialog::backdrop { background: rgba(0,0,0,.66); }
+    .modal {
+      background: linear-gradient(180deg, rgba(16,26,49,.98), rgba(9,16,30,.98));
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 20px 20px 0;
+    }
+    .modal-header h2 { margin: 0; font-size: 26px; letter-spacing: -.04em; }
+    .modal-header p { margin: 6px 0 0; color: var(--muted); }
+    .modal-body { padding: 20px; }
+    .close-x {
+      border: none;
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .footer-note {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 10px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 32px 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,.015));
+      border: 1px dashed rgba(255,255,255,.10);
+    }
+    .empty-state h3 { margin: 0 0 8px; font-size: 22px; }
+    .empty-state p { margin: 0 auto 16px; color: var(--muted); max-width: 560px; }
+    @media (max-width: 1220px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .hero-grid, .cards, .split, .three-col, .two-col, .form-grid, .form-grid-3, .steps { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .app { width: min(100vw - 12px, 1480px); margin: 10px auto 18px; }
+      .panel, .hero, .sidebar { padding: 14px; border-radius: 18px; }
+      .hero h2 { font-size: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="eyebrow">◆ Premium workflow system</div>
+          <h1>Client Onboarding OS Pro</h1>
+          <p>A polished onboarding machine for agencies, freelancers, and service businesses. Built to feel like software, not notes.</p>
+        </div>
+
+        <div class="nav-title">Workspace</div>
+        <div class="nav" id="nav"></div>
+
+        <div class="side-block">
+          <h4>Quick operating rules</h4>
+          <ul>
+            <li>No payment = no work</li>
+            <li>No intake = no kickoff</li>
+            <li>No kickoff = no active project</li>
+            <li>Every client must have a next action</li>
+            <li>Every major file must be logged</li>
+          </ul>
+        </div>
+
+        <div class="side-block">
+          <h4>What makes this premium</h4>
+          <ul>
+            <li>Real dashboard and first-run experience</li>
+            <li>Guided stage logic and next-action prompts</li>
+            <li>Strong demo mode for immediate wow factor</li>
+            <li>Unified client, communication, and file workflow</li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="content" id="views"></main>
+    </div>
+  </div>
+
+  <dialog id="clientDialog">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="clientDialogTitle">New Client</h2>
+          <p>Create a premium client record with stage, next action, communication rules, and internal ops details.</p>
+        </div>
+        <button class="close-x" onclick="app.closeClientDialog()">×</button>
+      </div>
+      <div class="modal-body"><form id="clientForm" class="stack"></form></div>
+    </div>
+  </dialog>
+
+  <dialog id="commDialog">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="commDialogTitle">New Communication</h2>
+          <p>Generate the right message at the right stage, then save the record.</p>
+        </div>
+        <button class="close-x" onclick="app.closeCommDialog()">×</button>
+      </div>
+      <div class="modal-body"><form id="commForm" class="stack"></form></div>
+    </div>
+  </dialog>
+
+  <dialog id="fileDialog">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="fileDialogTitle">New File Record</h2>
+          <p>Track contracts, assets, drafts, revisions, approvals, and final handover files.</p>
+        </div>
+        <button class="close-x" onclick="app.closeFileDialog()">×</button>
+      </div>
+      <div class="modal-body"><form id="fileForm" class="stack"></form></div>
+    </div>
+  </dialog>
+
+  <script>
+    const STORAGE_KEY = 'client_onboarding_os_pro_v1';
+    const STAGES = ['Lead', 'Payment Sent', 'Paid', 'Intake', 'Kickoff', 'Active', 'Completed'];
+    const COMM_TYPES = ['Payment & Start', 'Welcome', 'Intake', 'Client Expectations', 'First Progress Update', 'General Update'];
+    const COMM_CHANNELS = ['Email', 'Slack', 'WhatsApp', 'Call'];
+    const FILE_CATEGORIES = ['Contract', 'Invoice and Payment', 'Intake Form', 'Brand Assets', 'Deliverables', 'Feedback and Revisions', 'Final Files'];
+    const FILE_STATUSES = ['Draft', 'In Review', 'Approved', 'Final'];
+
+    function uid() { return Math.random().toString(36).slice(2, 10); }
+    function today() { return new Date().toISOString().slice(0, 10); }
+    function escapeHtml(str='') { return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s])); }
+    function stageToClass(stage='') { return `stage-${stage.replace(/\s+/g,'-')}`; }
+    function download(filename, text, type='application/json') {
+      const blob = new Blob([text], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+    function priorityForStage(stage) {
+      if (stage === 'Lead' || stage === 'Payment Sent') return { label: 'Revenue at risk', cls: 'priority-hot' };
+      if (stage === 'Paid' || stage === 'Intake' || stage === 'Kickoff') return { label: 'Onboarding in motion', cls: 'priority-warm' };
+      if (stage === 'Active') return { label: 'Delivery live', cls: 'priority-calm' };
+      return { label: 'Closed out', cls: 'priority-calm' };
+    }
+    function nextActionForStage(stage) {
+      const map = {
+        'Lead': 'Send Payment & Start email immediately',
+        'Payment Sent': 'Follow up on payment and hold work until paid',
+        'Paid': 'Send Welcome email and intake form',
+        'Intake': 'Review intake answers and prepare kickoff',
+        'Kickoff': 'Run kickoff call and lock expectations',
+        'Active': 'Deliver first milestone and send progress update',
+        'Completed': 'Archive project and request testimonial'
+      };
+      return map[stage] || '';
+    }
+    function templateBody(type, client={}) {
+      const contact = client.mainContact || client.clientName || '[Client Name]';
+      const business = client.businessName || '[Business Name]';
+      const owner = client.ownerName || '[Your Name]';
+      const project = client.projectGoal || '[Project Goal]';
+      const map = {
+        'Payment & Start': `Subject: Next step to get started\n\nHi ${contact},\n\nGreat speaking with you.\n\nTo begin, here are the next two steps:\n1. Complete payment here: [Insert Payment Link]\n2. Fill out your onboarding form here: [Insert Intake Form Link]\n\nOnce both are done, we’ll confirm your kickoff call and begin.\n\nThanks,\n${owner}`,
+        'Welcome': `Subject: Welcome — let’s get started\n\nHi ${contact},\n\nWe’re excited to get started with you.\n\nThank you for choosing ${business}. Here’s what happens next:\n\n1. Please complete this intake form: [Insert Link]\n2. We’ll review your answers and prepare for kickoff\n3. We’ll schedule your kickoff call\n4. Then we begin the project\n\nYour main point of contact is ${owner}.\n\nBest,\n${owner}`,
+        'Intake': `Subject: Intake form\n\nHi ${contact},\n\nPlease complete the onboarding form here: [Insert Intake Form Link]\n\nWe’ll review it and use it to prepare for kickoff.\n\nThanks,\n${owner}`,
+        'Client Expectations': `Subject: What to expect during our work together\n\nHi ${contact},\n\nTo keep everything running smoothly, here’s what you can expect from us:\n- We respond within [X] business hours\n- We’ll send updates [weekly / twice per week]\n- We’ll let you know quickly if anything affects timelines\n- We’ll tell you clearly what we need from you\n\nWhat we need from you:\n- timely feedback\n- clear approvals\n- required files/information when requested\n\nThanks,\n${owner}`,
+        'First Progress Update': `Subject: Quick project update\n\nHi ${contact},\n\nJust a quick update on your project.\n\nCompleted so far:\n- [Task 1]\n- [Task 2]\n\nCurrently working on:\n- [Current task]\n\nNext step:\n- [Next step]\n\nWe’re building toward: ${project}\n\nThanks,\n${owner}`,
+        'General Update': `Subject: Project update\n\nHi ${contact},\n\nHere’s a quick update on your project.\n\nCompleted:\n- [Task]\n\nIn progress:\n- [Task]\n\nWaiting on:\n- [Anything needed from client]\n\nNext:\n- [Task]\n\nThanks,\n${owner}`
+      };
+      return map[type] || map['General Update'];
+    }
+    function templateSubject(type) {
+      return {
+        'Payment & Start': 'Next step to get started',
+        'Welcome': 'Welcome — let’s get started',
+        'Intake': 'Intake form',
+        'Client Expectations': 'What to expect during our work together',
+        'First Progress Update': 'Quick project update',
+        'General Update': 'Project update'
+      }[type] || 'Message';
+    }
+
+    const app = {
+      state: {
+        clients: [],
+        communications: [],
+        files: [],
+        selectedView: 'dashboard',
+        editingClientId: null,
+        editingCommId: null,
+        editingFileId: null,
+      },
+      load() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) this.state = JSON.parse(raw);
+        } catch (e) {}
+      },
+      save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state)); },
+      navItems() {
+        return [
+          ['dashboard', 'Dashboard', 'overview, priorities, next actions'],
+          ['clients', 'Client OS', 'master engine for every client'],
+          ['pipeline', 'Pipeline', 'move clients through stages'],
+          ['communications', 'Communication System', 'generate and log messages'],
+          ['files', 'File & Asset System', 'track assets, drafts, finals'],
+          ['playbook', 'Operator Playbook', 'timing, triggers, templates']
+        ];
+      },
+      setView(view) {
+        this.state.selectedView = view;
+        this.save();
+        this.render();
+      },
+      clientById(id) { return this.state.clients.find(c => c.id === id); },
+      stageCount(stage) { return this.state.clients.filter(c => c.stage === stage).length; },
+      renderNav() {
+        const nav = document.getElementById('nav');
+        nav.innerHTML = this.navItems().map(([id, label, small]) => `
+          <button class="${this.state.selectedView === id ? 'active' : ''}" onclick="app.setView('${id}')">
+            <strong>${label}</strong>
+            <span class="small">${small}</span>
+          </button>
+        `).join('');
+      },
+      render() {
+        this.renderNav();
+        const root = document.getElementById('views');
+        const views = {
+          dashboard: this.renderDashboard.bind(this),
+          clients: this.renderClients.bind(this),
+          pipeline: this.renderPipeline.bind(this),
+          communications: this.renderCommunications.bind(this),
+          files: this.renderFiles.bind(this),
+          playbook: this.renderPlaybook.bind(this)
+        };
+        root.innerHTML = views[this.state.selectedView]();
+      },
+      renderHeroEmpty() {
+        return `
+          <section class="hero panel">
+            <div class="hero-top">
+              <div>
+                <div class="eyebrow">Client onboarding • premium system</div>
+                <h2>Make the first 7 days with every client feel expensive.</h2>
+                <p>This app was rebuilt to fix everything that made the old version feel cheap: weak first impression, empty workflow, flat structure, no wow factor, and disconnected systems. This version gives you a real dashboard, guided next actions, a premium demo mode, and one unified operator workflow.</p>
+                <div class="hero-actions">
+                  <button class="btn primary" onclick="app.seedDemo()">Load premium demo</button>
+                  <button class="btn success" onclick="app.openClientDialog()">Create first client</button>
+                  <button class="btn ghost" onclick="app.setView('playbook')">Open operator playbook</button>
+                </div>
+              </div>
+            </div>
+            <div class="hero-grid">
+              <div class="hero-card">
+                <h3>What changed in this rebuild</h3>
+                <div class="steps">
+                  <div class="step"><div class="num">1</div><strong>Better first impression</strong><div class="tiny">Strong hero, guided quick start, and premium layout.</div></div>
+                  <div class="step"><div class="num">2</div><strong>Unified workflow</strong><div class="tiny">Client, messages, files, and stages now live as one operating flow.</div></div>
+                  <div class="step"><div class="num">3</div><strong>Demo-driven wow factor</strong><div class="tiny">One click fills the app with realistic sample clients and activity.</div></div>
+                  <div class="step"><div class="num">4</div><strong>Guided operator logic</strong><div class="tiny">Every stage has a next action so the user never guesses.</div></div>
+                </div>
+              </div>
+              <div class="hero-card">
+                <h3>Quick start</h3>
+                <div class="list">
+                  <div class="mini-item"><span>Load demo data to instantly showcase value</span><button class="btn" onclick="app.seedDemo()">Run demo</button></div>
+                  <div class="mini-item"><span>Create a real client record and assign stage</span><button class="btn" onclick="app.openClientDialog()">New client</button></div>
+                  <div class="mini-item"><span>Use the playbook to send the right message at the right time</span><button class="btn" onclick="app.setView('playbook')">Open</button></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      },
+      renderDashboard() {
+        const total = this.state.clients.length;
+        const active = this.stageCount('Active');
+        const onboarding = this.state.clients.filter(c => ['Payment Sent','Paid','Intake','Kickoff'].includes(c.stage)).length;
+        const completed = this.stageCount('Completed');
+        const urgent = this.state.clients.filter(c => ['Lead','Payment Sent'].includes(c.stage));
+        const nextActions = [...this.state.clients]
+          .filter(c => c.nextAction)
+          .sort((a,b) => STAGES.indexOf(a.stage) - STAGES.indexOf(b.stage))
+          .slice(0,5);
+        const latestComms = [...this.state.communications].sort((a,b) => (b.date||'').localeCompare(a.date||'')).slice(0,5);
+        const latestFiles = [...this.state.files].sort((a,b) => (b.dateAdded||'').localeCompare(a.dateAdded||'')).slice(0,5);
+        const recentClients = [...this.state.clients].sort((a,b) => (b.lastUpdate||'').localeCompare(a.lastUpdate||'')).slice(0,6);
+
+        return `
+          ${!total ? this.renderHeroEmpty() : `
+            <section class="hero panel">
+              <div class="hero-top">
+                <div>
+                  <div class="eyebrow">Operator dashboard</div>
+                  <h2>Run your onboarding like a premium agency backend.</h2>
+                  <p>This is your control center. The point is simple: every client should always have a stage, a next action, a message trail, and a file trail. If one of those is missing, the workflow is weak.</p>
+                  <div class="hero-actions">
+                    <button class="btn primary" onclick="app.openClientDialog()">+ New Client</button>
+                    <button class="btn ghost" onclick="app.openCommDialog()">+ New Message</button>
+                    <button class="btn ghost" onclick="app.openFileDialog()">+ New File Record</button>
+                    <button class="btn ghost" onclick="app.exportData()">Export Data</button>
+                  </div>
+                </div>
+                <div class="surface" style="min-width:280px; max-width:340px;">
+                  <h4>Today’s focus</h4>
+                  <div class="list">
+                    <div class="mini-item"><span>Urgent revenue-stage clients</span><strong>${urgent.length}</strong></div>
+                    <div class="mini-item"><span>Clients mid-onboarding</span><strong>${onboarding}</strong></div>
+                    <div class="mini-item"><span>Active delivery projects</span><strong>${active}</strong></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          `}
+
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h2>Executive snapshot</h2>
+                <p>This fixes the old weak empty-state problem. Even before opening a table, the user knows what matters.</p>
+              </div>
+            </div>
+            <div class="cards">
+              <div class="metric"><div class="label">Total clients</div><div class="value">${total}</div><div class="small">Everything in the OS starts here.</div></div>
+              <div class="metric"><div class="label">In onboarding</div><div class="value">${onboarding}</div><div class="small">Payment sent through kickoff.</div></div>
+              <div class="metric"><div class="label">Active</div><div class="value">${active}</div><div class="small">Projects now in delivery mode.</div></div>
+              <div class="metric"><div class="label">Completed</div><div class="value">${completed}</div><div class="small">Closed out and ready for testimonial requests.</div></div>
+            </div>
+          </section>
+
+          <section class="split">
+            <div class="panel">
+              <div class="section-head">
+                <div>
+                  <h2>Next actions</h2>
+                  <p>This is the guided logic that the earlier version lacked.</p>
+                </div>
+                <button class="btn" onclick="app.setView('clients')">Open Client OS</button>
+              </div>
+              ${nextActions.length ? `
+                <div class="list">
+                  ${nextActions.map(c => {
+                    const p = priorityForStage(c.stage);
+                    return `
+                      <div class="mini-item">
+                        <div>
+                          <strong>${escapeHtml(c.clientName)}</strong>
+                          <div class="tiny">${escapeHtml(c.businessName || '')}</div>
+                          <div class="tiny ${p.cls}">${escapeHtml(p.label)}</div>
+                        </div>
+                        <div style="text-align:right; max-width:320px;">
+                          <div><span class="badge ${stageToClass(c.stage)}">${escapeHtml(c.stage)}</span></div>
+                          <div class="tiny" style="margin-top:6px;">${escapeHtml(c.nextAction)}</div>
+                          <div class="pill-row" style="justify-content:flex-end; margin-top:8px;">
+                            <button class="btn" onclick="app.openClientDialog('${c.id}')">Edit</button>
+                            <button class="btn" onclick="app.openCommDialog(null, '${c.id}')">Message</button>
+                          </div>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : `<div class="empty-state"><h3>No actions yet</h3><p>Create a client or load the demo. This section becomes valuable when it tells the operator exactly what to do next.</p><button class="btn primary" onclick="app.seedDemo()">Load demo</button></div>`}
+            </div>
+
+            <div class="panel">
+              <div class="section-head">
+                <div>
+                  <h2>Workflow order</h2>
+                  <p>One clean flow. No guessing.</p>
+                </div>
+              </div>
+              <div class="timeline">
+                <div class="timeline-item"><div class="time">Stage 1</div><div><strong>Lead</strong><div class="tiny">Client agrees. Send payment & start message.</div></div></div>
+                <div class="timeline-item"><div class="time">Stage 2</div><div><strong>Payment Sent</strong><div class="tiny">Wait for payment. No work begins here.</div></div></div>
+                <div class="timeline-item"><div class="time">Stage 3</div><div><strong>Paid</strong><div class="tiny">Send welcome email and intake form.</div></div></div>
+                <div class="timeline-item"><div class="time">Stage 4</div><div><strong>Intake</strong><div class="tiny">Review answers and prep kickoff.</div></div></div>
+                <div class="timeline-item"><div class="time">Stage 5</div><div><strong>Kickoff</strong><div class="tiny">Run kickoff and lock expectations.</div></div></div>
+                <div class="timeline-item"><div class="time">Stage 6</div><div><strong>Active</strong><div class="tiny">Start work and send first real progress update.</div></div></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="three-col">
+            <div class="panel">
+              <div class="section-head"><div><h2>Recent clients</h2><p>Fresh activity, not dead empty state.</p></div></div>
+              ${recentClients.length ? `
+                <div class="list">
+                  ${recentClients.map(c => `
+                    <div class="mini-item">
+                      <div>
+                        <strong>${escapeHtml(c.clientName)}</strong>
+                        <div class="tiny">${escapeHtml(c.businessName || '')}</div>
+                      </div>
+                      <div style="text-align:right;">
+                        <span class="badge ${stageToClass(c.stage)}">${escapeHtml(c.stage)}</span>
+                        <div class="tiny" style="margin-top:6px;">Updated ${escapeHtml(c.lastUpdate || '')}</div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : `<div class="tiny">Nothing here yet.</div>`}
+            </div>
+            <div class="panel">
+              <div class="section-head"><div><h2>Latest messages</h2><p>Communication trail.</p></div></div>
+              ${latestComms.length ? `
+                <div class="list">
+                  ${latestComms.map(m => {
+                    const c = this.clientById(m.clientId) || {};
+                    return `
+                      <div class="mini-item">
+                        <div>
+                          <strong>${escapeHtml(m.type)}</strong>
+                          <div class="tiny">${escapeHtml(c.clientName || '')}</div>
+                        </div>
+                        <div style="text-align:right;">
+                          <div class="tiny">${escapeHtml(m.date || '')}</div>
+                          <div class="tiny">${escapeHtml(m.status || '')}</div>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : `<div class="tiny">No messages logged yet.</div>`}
+            </div>
+            <div class="panel">
+              <div class="section-head"><div><h2>Latest files</h2><p>Assets and deliverables trail.</p></div></div>
+              ${latestFiles.length ? `
+                <div class="list">
+                  ${latestFiles.map(f => {
+                    const c = this.clientById(f.clientId) || {};
+                    return `
+                      <div class="mini-item">
+                        <div>
+                          <strong>${escapeHtml(f.fileName)}</strong>
+                          <div class="tiny">${escapeHtml(c.clientName || '')}</div>
+                        </div>
+                        <div style="text-align:right;">
+                          <div class="tiny">${escapeHtml(f.category || '')}</div>
+                          <div class="tiny">${escapeHtml(f.fileStatus || '')}</div>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : `<div class="tiny">No files logged yet.</div>`}
+            </div>
+          </section>
+        `;
+      },
+      renderClients() {
+        return `
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h2>Client OS</h2>
+                <p>This is the master engine. Every client gets a stage, a next action, internal notes, payment status, and operational links.</p>
+              </div>
+              <div class="actions">
+                <button class="btn primary" onclick="app.openClientDialog()">+ New Client</button>
+                <button class="btn ghost" onclick="app.seedDemo()">Load demo clients</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Client</th>
+                    <th>Business</th>
+                    <th>Service</th>
+                    <th>Stage</th>
+                    <th>Payment</th>
+                    <th>Intake</th>
+                    <th>Next Action</th>
+                    <th>Goal</th>
+                    <th>Folder</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${this.state.clients.length ? this.state.clients.map(c => `
+                    <tr>
+                      <td>
+                        <strong>${escapeHtml(c.clientName)}</strong>
+                        <div class="tiny">${escapeHtml(c.mainContact || '')} • ${escapeHtml(c.email || '')}</div>
+                      </td>
+                      <td>${escapeHtml(c.businessName || '')}</td>
+                      <td>${escapeHtml(c.service || '')}</td>
+                      <td>
+                        <span class="badge ${stageToClass(c.stage)}">${escapeHtml(c.stage)}</span>
+                        <div class="tiny" style="margin-top:6px;">${escapeHtml(priorityForStage(c.stage).label)}</div>
+                      </td>
+                      <td>${escapeHtml(c.paymentStatus || '')}</td>
+                      <td>${escapeHtml(c.intakeStatus || '')}</td>
+                      <td style="max-width:240px;">${escapeHtml(c.nextAction || '')}</td>
+                      <td style="max-width:220px;">${escapeHtml(c.projectGoal || '')}</td>
+                      <td>${c.folder ? `<a class="btn" target="_blank" rel="noreferrer" href="${escapeHtml(c.folder)}">Open</a>` : '<span class="tiny">—</span>'}</td>
+                      <td>
+                        <div class="pill-row">
+                          <button class="btn" onclick="app.openClientDialog('${c.id}')">Edit</button>
+                          <button class="btn" onclick="app.openCommDialog(null, '${c.id}')">Message</button>
+                          <button class="btn" onclick="app.openFileDialog(null, '${c.id}')">File</button>
+                          <button class="btn" onclick="app.deleteClient('${c.id}')">Delete</button>
+                        </div>
+                      </td>
+                    </tr>
+                  `).join('') : `
+                    <tr><td colspan="10">
+                      <div class="empty-state">
+                        <h3>No clients yet</h3>
+                        <p>This is where the system earns its money. Create your first client or load the demo to see how the workflow is supposed to feel.</p>
+                        <div class="actions" style="justify-content:center;">
+                          <button class="btn primary" onclick="app.openClientDialog()">Create client</button>
+                          <button class="btn ghost" onclick="app.seedDemo()">Load demo</button>
+                        </div>
+                      </div>
+                    </td></tr>
+                  `}
+                </tbody>
+              </table>
+            </div>
+            <div class="footer-note">Brutal rule: if a client has no clear next action, your onboarding system is weak.</div>
+          </section>
+        `;
+      },
+      renderPipeline() {
+        const byStage = stage => this.state.clients.filter(c => c.stage === stage);
+        return `
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h2>Pipeline</h2>
+                <p>This fixes the old disconnected workflow problem. Move clients stage by stage and the next action updates with them.</p>
+              </div>
+              <div class="actions">
+                <button class="btn" onclick="app.seedDemo()">Load demo</button>
+              </div>
+            </div>
+            <div class="kanban">
+              ${STAGES.map(stage => `
+                <div class="kanban-col">
+                  <div class="kanban-head">
+                    <strong>${stage}</strong>
+                    <span class="badge ${stageToClass(stage)}">${byStage(stage).length}</span>
+                  </div>
+                  ${byStage(stage).length ? byStage(stage).map(c => `
+                    <div class="kanban-card">
+                      <div style="display:flex; justify-content:space-between; gap:8px; align-items:flex-start;">
+                        <div>
+                          <strong>${escapeHtml(c.clientName)}</strong>
+                          <div class="tiny">${escapeHtml(c.businessName || '')}</div>
+                        </div>
+                        <select class="select" style="width:auto; min-width:132px;" onchange="app.moveStage('${c.id}', this.value)">
+                          ${STAGES.map(s => `<option value="${s}" ${c.stage === s ? 'selected' : ''}>${s}</option>`).join('')}
+                        </select>
+                      </div>
+                      <div class="tiny" style="margin-top:10px;">${escapeHtml(c.nextAction || '')}</div>
+                      <div class="card-actions" style="margin-top:12px;">
+                        <button class="btn" onclick="app.openClientDialog('${c.id}')">Edit</button>
+                        <button class="btn" onclick="app.openCommDialog(null, '${c.id}')">Message</button>
+                      </div>
+                    </div>
+                  `).join('') : `<div class="tiny">No clients here.</div>`}
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      },
+      renderCommunications() {
+        return `
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h2>Communication System</h2>
+                <p>This is where the old product used to feel like random notes. Now every message has a client, type, date, channel, template, and status.</p>
+              </div>
+              <div class="actions">
+                <button class="btn primary" onclick="app.openCommDialog()">+ New Communication</button>
+              </div>
+            </div>
+            <div class="three-col" style="margin-bottom:14px;">
+              <div class="surface"><h4>Message logic</h4><div class="tiny">Payment email at Lead. Welcome at Paid. Expectations after Kickoff. First progress update after real work starts.</div></div>
+              <div class="surface"><h4>Channel rule</h4><div class="tiny">Email for official communication. Slack/WhatsApp only if agreed. Calls for kickoff and major alignment.</div></div>
+              <div class="surface"><h4>Operator rule</h4><div class="tiny">Do not send vague updates. Every message should move the client or reassure them with specifics.</div></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Client</th>
+                    <th>Type</th>
+                    <th>Stage</th>
+                    <th>Channel</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Subject</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${this.state.communications.length ? this.state.communications.map(m => {
+                    const c = this.clientById(m.clientId) || {};
+                    return `
+                      <tr>
+                        <td><strong>${escapeHtml(c.clientName || 'Unknown')}</strong><div class="tiny">${escapeHtml(c.businessName || '')}</div></td>
+                        <td>${escapeHtml(m.type || '')}</td>
+                        <td>${c.stage ? `<span class="badge ${stageToClass(c.stage)}">${escapeHtml(c.stage)}</span>` : '<span class="tiny">—</span>'}</td>
+                        <td>${escapeHtml(m.channel || '')}</td>
+                        <td>${escapeHtml(m.status || '')}</td>
+                        <td>${escapeHtml(m.date || '')}</td>
+                        <td style="max-width:240px;">${escapeHtml(m.subject || '')}</td>
+                        <td>
+                          <div class="pill-row">
+                            <button class="btn" onclick="app.openCommDialog('${m.id}')">Edit</button>
+                            <button class="btn" onclick="app.copyToClipboard(${JSON.stringify(m.body || '').replace(/"/g,'&quot;')})">Copy</button>
+                            <button class="btn" onclick="app.deleteCommunication('${m.id}')">Delete</button>
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('') : `
+                    <tr><td colspan="8">
+                      <div class="empty-state">
+                        <h3>No communication records yet</h3>
+                        <p>Use the message generator so communication stops feeling random. The premium feel comes from right-message, right-time execution.</p>
+                        <button class="btn primary" onclick="app.openCommDialog()">Create first message</button>
+                      </div>
+                    </td></tr>
+                  `}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      },
+      renderFiles() {
+        return `
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h2>File & Asset System</h2>
+                <p>This fixes the weak “just information about folders” problem. Every important file gets logged with client, category, status, link, and notes.</p>
+              </div>
+              <div class="actions">
+                <button class="btn primary" onclick="app.openFileDialog()">+ New File Record</button>
+              </div>
+            </div>
+            <div class="three-col" style="margin-bottom:14px;">
+              <div class="surface"><h4>Main categories</h4><div class="tiny">Contract, payments, intake, brand assets, deliverables, revisions, finals.</div></div>
+              <div class="surface"><h4>Core naming rule</h4><div class="tiny">Use: Client_Project_File_Version_Date</div></div>
+              <div class="surface"><h4>Premium rule</h4><div class="tiny">Drafts, approvals, and finals should never be mixed or invisible.</div></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>File</th>
+                    <th>Client</th>
+                    <th>Project</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Approval</th>
+                    <th>Date</th>
+                    <th>Link</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${this.state.files.length ? this.state.files.map(f => {
+                    const c = this.clientById(f.clientId) || {};
+                    return `
+                      <tr>
+                        <td><strong>${escapeHtml(f.fileName)}</strong><div class="tiny">${escapeHtml(f.notes || '')}</div></td>
+                        <td>${escapeHtml(c.clientName || '')}</td>
+                        <td>${escapeHtml(f.projectName || '')}</td>
+                        <td>${escapeHtml(f.category || '')}</td>
+                        <td>${escapeHtml(f.fileStatus || '')}</td>
+                        <td>${escapeHtml(f.approvalNeeded || '')}</td>
+                        <td>${escapeHtml(f.dateAdded || '')}</td>
+                        <td>${f.fileLink ? `<a class="btn" target="_blank" rel="noreferrer" href="${escapeHtml(f.fileLink)}">Open</a>` : '<span class="tiny">—</span>'}</td>
+                        <td>
+                          <div class="pill-row">
+                            <button class="btn" onclick="app.openFileDialog('${f.id}')">Edit</button>
+                            <button class="btn" onclick="app.deleteFile('${f.id}')">Delete</button>
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('') : `
+                    <tr><td colspan="9">
+                      <div class="empty-state">
+                        <h3>No files logged yet</h3>
+                        <p>This section only feels premium when contracts, invoices, assets, drafts, and finals are tracked as a real system, not buried in random folders.</p>
+                        <button class="btn primary" onclick="app.openFileDialog()">Create first file record</button>
+                      </div>
+                    </td></tr>
+                  `}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      },
+      renderPlaybook() {
+        return `
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h2>Operator Playbook</h2>
+                <p>This is the client-facing logic layer: exact timing, channels, triggers, and copy-ready templates.</p>
+              </div>
+            </div>
+            <div class="split">
+              <div class="stack">
+                <div class="surface">
+                  <h4>Client communication timeline</h4>
+                  <div class="timeline">
+                    <div class="timeline-item"><div class="time">0–2 hours</div><div><strong>Client agrees</strong><div class="tiny">Send Payment & Start email by email. Goal: move to paid status fast.</div></div></div>
+                    <div class="timeline-item"><div class="time">0–12 hours after payment</div><div><strong>Welcome</strong><div class="tiny">Send welcome email and intake link. Goal: reduce uncertainty.</div></div></div>
+                    <div class="timeline-item"><div class="time">Within 24 hours</div><div><strong>Review intake</strong><div class="tiny">Internally review answers, create client setup, prep kickoff.</div></div></div>
+                    <div class="timeline-item"><div class="time">1–2 days</div><div><strong>Kickoff</strong><div class="tiny">Run the call and confirm deliverables, timeline, communication.</div></div></div>
+                    <div class="timeline-item"><div class="time">Same day after kickoff</div><div><strong>Expectations</strong><div class="tiny">Send expectation-setting message so the relationship stays controlled.</div></div></div>
+                    <div class="timeline-item"><div class="time">2–5 days after kickoff</div><div><strong>First progress update</strong><div class="tiny">Only after meaningful work has been done.</div></div></div>
+                  </div>
+                </div>
+                <div class="surface">
+                  <h4>Intake form questions</h4>
+                  <div class="template-box">Basic Details\n- Full name\n- Business name\n- Best email\n- Phone number\n- Website\n- Social media links\n\nBusiness Details\n- What does your business do?\n- Who is your target customer?\n- What do you sell?\n- What makes your business different?\n\nProject Details\n- What service are you hiring us for?\n- What outcome do you want?\n- What does success look like to you?\n- Do you have a deadline?\n- Important dates?\n\nCommunication\n- Who approves work?\n- Main contact?\n- Best channel?\n- Usual response speed?\n\nFinal Questions\n- What frustrated you in past projects?\n- Anything we should avoid?\n- Anything else we should know?</div>
+                </div>
+              </div>
+              <div class="stack">
+                ${COMM_TYPES.map(type => `
+                  <div class="surface">
+                    <div style="display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:8px;">
+                      <h4 style="margin:0;">${type}</h4>
+                      <button class="btn" onclick="app.copyToClipboard(${JSON.stringify(templateBody(type, { clientName:'[Client Name]', mainContact:'[Client Name]', businessName:'[Business Name]', ownerName:'[Your Name]', projectGoal:'[Project Goal]' })).replace(/"/g,'&quot;')})">Copy</button>
+                    </div>
+                    <div class="template-box">${escapeHtml(templateBody(type, { clientName:'[Client Name]', mainContact:'[Client Name]', businessName:'[Business Name]', ownerName:'[Your Name]', projectGoal:'[Project Goal]' }))}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+        `;
+      },
+      seedDemo() {
+        const a = {
+          id: uid(),
+          clientName: 'GlowSpa',
+          businessName: 'GlowSpa Atlanta',
+          service: 'Social Media Management',
+          stage: 'Active',
+          paymentStatus: 'Paid',
+          intakeStatus: 'Completed',
+          startDate: '2026-04-02',
+          email: 'ava@glowspa.com',
+          phone: '404-555-0101',
+          mainContact: 'Ava',
+          ownerName: 'Makanaka',
+          folder: 'https://drive.google.com/',
+          projectGoal: 'Increase bookings with stronger reels and weekly content consistency',
+          notes: 'Fast responder. Likes WhatsApp for quick approvals.',
+          nextAction: nextActionForStage('Active'),
+          lastUpdate: today()
+        };
+        const b = {
+          id: uid(),
+          clientName: 'NorthPeak',
+          businessName: 'NorthPeak Fitness',
+          service: 'Website Redesign',
+          stage: 'Kickoff',
+          paymentStatus: 'Deposit',
+          intakeStatus: 'Completed',
+          startDate: '2026-04-01',
+          email: 'marcus@northpeakfit.com',
+          phone: '770-555-2121',
+          mainContact: 'Marcus',
+          ownerName: 'Makanaka',
+          folder: 'https://drive.google.com/',
+          projectGoal: 'Redesign homepage and increase consultation leads',
+          notes: 'Final decision maker is Marcus. Wants sharp timeline.',
+          nextAction: nextActionForStage('Kickoff'),
+          lastUpdate: today()
+        };
+        const c = {
+          id: uid(),
+          clientName: 'Harbor Legal',
+          businessName: 'Harbor Legal Group',
+          service: 'Brand Refresh',
+          stage: 'Payment Sent',
+          paymentStatus: 'Not Paid',
+          intakeStatus: 'Not Sent',
+          startDate: today(),
+          email: 'ops@harborlegal.com',
+          phone: '678-555-3131',
+          mainContact: 'Jasmine',
+          ownerName: 'Makanaka',
+          folder: '',
+          projectGoal: 'Modernize brand materials before summer launch',
+          notes: 'Needs invoice follow-up tomorrow morning if unpaid.',
+          nextAction: nextActionForStage('Payment Sent'),
+          lastUpdate: today()
+        };
+        this.state.clients = [a, b, c];
+        this.state.communications = [
+          { id: uid(), clientId: a.id, type: 'Welcome', channel: 'Email', status: 'Sent', date: '2026-04-02', subject: templateSubject('Welcome'), body: templateBody('Welcome', a) },
+          { id: uid(), clientId: a.id, type: 'First Progress Update', channel: 'Email', status: 'Sent', date: today(), subject: templateSubject('First Progress Update'), body: templateBody('First Progress Update', a) },
+          { id: uid(), clientId: b.id, type: 'Client Expectations', channel: 'Email', status: 'Not Sent', date: today(), subject: templateSubject('Client Expectations'), body: templateBody('Client Expectations', b) },
+          { id: uid(), clientId: c.id, type: 'Payment & Start', channel: 'Email', status: 'Sent', date: today(), subject: templateSubject('Payment & Start'), body: templateBody('Payment & Start', c) }
+        ];
+        this.state.files = [
+          { id: uid(), clientId: a.id, fileName: 'GlowSpa_ContentPlan_V1_2026-04-03', projectName: 'Monthly Content', category: 'Deliverables', fileStatus: 'In Review', approvalNeeded: 'Yes', uploadedBy: 'Makanaka', dateAdded: today(), fileLink: 'https://drive.google.com/', notes: 'Week 1 content plan draft' },
+          { id: uid(), clientId: a.id, fileName: 'GlowSpa_BrandAssets_2026-04-02', projectName: 'Monthly Content', category: 'Brand Assets', fileStatus: 'Final', approvalNeeded: 'No', uploadedBy: 'Client', dateAdded: '2026-04-02', fileLink: 'https://drive.google.com/', notes: 'Logo pack and colors' },
+          { id: uid(), clientId: b.id, fileName: 'NorthPeak_Contract_Signed_2026-04-01', projectName: 'Website Redesign', category: 'Contract', fileStatus: 'Final', approvalNeeded: 'No', uploadedBy: 'Admin', dateAdded: '2026-04-01', fileLink: 'https://drive.google.com/', notes: 'Signed agreement' },
+          { id: uid(), clientId: b.id, fileName: 'NorthPeak_IntakeForm_Completed_2026-04-02', projectName: 'Website Redesign', category: 'Intake Form', fileStatus: 'Final', approvalNeeded: 'No', uploadedBy: 'Client', dateAdded: '2026-04-02', fileLink: 'https://drive.google.com/', notes: 'Full intake answers' }
+        ];
+        this.save();
+        this.render();
+      },
+      exportData() { download('client-onboarding-os-pro-data.json', JSON.stringify(this.state, null, 2)); },
+      importData(file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(reader.result);
+            if (!data.clients || !data.communications || !data.files) throw new Error('Invalid');
+            this.state = { ...this.state, ...data };
+            this.save();
+            this.render();
+            alert('Data imported.');
+          } catch (e) { alert('Invalid import file.'); }
+        };
+        reader.readAsText(file);
+      },
+      field(label, name, value='', type='text', placeholder='') {
+        return `<div class="field"><label>${label}</label><input class="input" name="${name}" type="${type}" value="${escapeHtml(value)}" placeholder="${escapeHtml(placeholder)}" /></div>`;
+      },
+      textareaField(label, name, value='') {
+        return `<div class="field"><label>${label}</label><textarea class="textarea" name="${name}">${escapeHtml(value)}</textarea></div>`;
+      },
+      selectField(label, name, options, value='', objectMode=false) {
+        const opts = objectMode
+          ? options.map(o => `<option value="${escapeHtml(o.value)}" ${o.value === value ? 'selected' : ''}>${escapeHtml(o.label)}</option>`).join('')
+          : options.map(o => `<option value="${escapeHtml(o)}" ${o === value ? 'selected' : ''}>${escapeHtml(o)}</option>`).join('');
+        return `<div class="field"><label>${label}</label><select class="select" name="${name}"><option value="">Select...</option>${opts}</select></div>`;
+      },
+      openClientDialog(id=null) {
+        this.state.editingClientId = id;
+        const c = id ? this.clientById(id) : {
+          clientName: '', businessName: '', service: '', stage: 'Lead', paymentStatus: 'Not Paid', intakeStatus: 'Not Sent', startDate: today(),
+          email: '', phone: '', mainContact: '', ownerName: '', folder: '', projectGoal: '', notes: '', nextAction: nextActionForStage('Lead'), lastUpdate: today()
+        };
+        document.getElementById('clientDialogTitle').textContent = id ? 'Edit Client' : 'New Client';
+        document.getElementById('clientForm').innerHTML = `
+          <div class="form-grid-3">
+            ${this.field('Client Name','clientName',c.clientName)}
+            ${this.field('Business Name','businessName',c.businessName)}
+            ${this.field('Service','service',c.service,'text','e.g. Website Redesign')}
+          </div>
+          <div class="form-grid-3">
+            ${this.field('Main Contact','mainContact',c.mainContact)}
+            ${this.field('Email','email',c.email,'email')}
+            ${this.field('Phone','phone',c.phone)}
+          </div>
+          <div class="form-grid-3">
+            ${this.field('Owner Name','ownerName',c.ownerName)}
+            ${this.selectField('Stage','stage',STAGES,c.stage)}
+            ${this.field('Start Date','startDate',c.startDate,'date')}
+          </div>
+          <div class="form-grid-3">
+            ${this.selectField('Payment Status','paymentStatus',['Not Paid','Deposit','Paid'],c.paymentStatus)}
+            ${this.selectField('Intake Status','intakeStatus',['Not Sent','Sent','Completed'],c.intakeStatus)}
+            ${this.field('Folder Link','folder',c.folder,'url')}
+          </div>
+          <div class="form-grid">
+            ${this.field('Next Action','nextAction',c.nextAction)}
+            ${this.field('Last Update','lastUpdate',c.lastUpdate,'date')}
+          </div>
+          ${this.textareaField('Project Goal','projectGoal',c.projectGoal)}
+          ${this.textareaField('Internal Notes','notes',c.notes)}
+          <div class="notice">Premium rule: every client needs a stage, a next action, and enough internal detail that another operator could step in without confusion.</div>
+          <div class="actions">
+            <button type="button" class="btn ghost" onclick="app.autofillClientNextAction()">Auto-fill Next Action</button>
+            <button type="submit" class="btn primary">Save Client</button>
+          </div>
+        `;
+        document.getElementById('clientForm').onsubmit = e => {
+          e.preventDefault();
+          const data = Object.fromEntries(new FormData(e.target).entries());
+          if (!data.clientName.trim()) return alert('Client name is required.');
+          if (id) Object.assign(this.clientById(id), data);
+          else this.state.clients.push({ id: uid(), ...data });
+          this.save();
+          this.closeClientDialog();
+          this.render();
+        };
+        document.getElementById('clientDialog').showModal();
+      },
+      autofillClientNextAction() {
+        const stage = document.querySelector('#clientForm [name="stage"]').value;
+        document.querySelector('#clientForm [name="nextAction"]').value = nextActionForStage(stage);
+      },
+      closeClientDialog() { document.getElementById('clientDialog').close(); },
+      deleteClient(id) {
+        if (!confirm('Delete this client and all linked records?')) return;
+        this.state.clients = this.state.clients.filter(c => c.id !== id);
+        this.state.communications = this.state.communications.filter(c => c.clientId !== id);
+        this.state.files = this.state.files.filter(f => f.clientId !== id);
+        this.save();
+        this.render();
+      },
+      moveStage(id, stage) {
+        const c = this.clientById(id);
+        if (!c) return;
+        c.stage = stage;
+        c.nextAction = nextActionForStage(stage);
+        c.lastUpdate = today();
+        this.save();
+        this.render();
+      },
+      openCommDialog(id=null, presetClientId='') {
+        this.state.editingCommId = id;
+        const m = id ? this.state.communications.find(x => x.id === id) : {
+          clientId: presetClientId || '', type: 'Payment & Start', channel: 'Email', status: 'Not Sent', date: today(), subject: templateSubject('Payment & Start'), body: ''
+        };
+        document.getElementById('commDialogTitle').textContent = id ? 'Edit Communication' : 'New Communication';
+        document.getElementById('commForm').innerHTML = `
+          <div class="form-grid-3">
+            ${this.selectField('Client','clientId',this.state.clients.map(c => ({ value: c.id, label: c.clientName })),m.clientId,true)}
+            ${this.selectField('Message Type','type',COMM_TYPES,m.type)}
+            ${this.selectField('Channel','channel',COMM_CHANNELS,m.channel)}
+          </div>
+          <div class="form-grid">
+            ${this.selectField('Status','status',['Not Sent','Sent'],m.status)}
+            ${this.field('Date','date',m.date,'date')}
+          </div>
+          ${this.field('Subject','subject',m.subject)}
+          ${this.textareaField('Body','body',m.body)}
+          <div class="three-col">
+            <div class="surface"><h4>Trigger</h4><div class="tiny" id="commTriggerBox">Select a type to see the best stage trigger.</div></div>
+            <div class="surface"><h4>Timing</h4><div class="tiny" id="commTimingBox">Use the playbook timing, not random timing.</div></div>
+            <div class="surface"><h4>Why it exists</h4><div class="tiny" id="commPurposeBox">Every message should either move the client or calm the client.</div></div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn ghost" onclick="app.generateCommTemplate()">Generate Template</button>
+            <button type="button" class="btn ghost" onclick="app.copyFromCommBody()">Copy Body</button>
+            <button type="submit" class="btn primary">Save Message</button>
+          </div>
+        `;
+        document.querySelector('#commForm [name="type"]').addEventListener('change', () => this.updateCommHints());
+        this.updateCommHints();
+        document.getElementById('commForm').onsubmit = e => {
+          e.preventDefault();
+          const data = Object.fromEntries(new FormData(e.target).entries());
+          if (!data.clientId) return alert('Select a client.');
+          if (id) Object.assign(this.state.communications.find(x => x.id === id), data);
+          else this.state.communications.push({ id: uid(), ...data });
+          this.save();
+          this.closeCommDialog();
+          this.render();
+        };
+        document.getElementById('commDialog').showModal();
+      },
+      updateCommHints() {
+        const type = document.querySelector('#commForm [name="type"]')?.value || 'Payment & Start';
+        const map = {
+          'Payment & Start': ['When client agrees to move forward', 'Within 0–2 hours', 'Move client into paid onboarding'],
+          'Welcome': ['After payment or confirmed start', 'Within 0–12 hours', 'Reduce uncertainty and set the tone'],
+          'Intake': ['After welcome', 'Immediately', 'Collect the info needed before kickoff'],
+          'Client Expectations': ['After kickoff', 'Same day or within 24 hours', 'Control the relationship before chaos starts'],
+          'First Progress Update': ['After meaningful work starts', '2–5 days after kickoff', 'Reassure the client with real progress'],
+          'General Update': ['During active delivery', 'Weekly or by milestone', 'Keep trust high and confusion low']
+        };
+        const [trigger, timing, purpose] = map[type];
+        document.getElementById('commTriggerBox').textContent = trigger;
+        document.getElementById('commTimingBox').textContent = timing;
+        document.getElementById('commPurposeBox').textContent = purpose;
+      },
+      generateCommTemplate() {
+        const type = document.querySelector('#commForm [name="type"]').value;
+        const clientId = document.querySelector('#commForm [name="clientId"]').value;
+        const c = this.clientById(clientId) || {};
+        document.querySelector('#commForm [name="subject"]').value = templateSubject(type);
+        document.querySelector('#commForm [name="body"]').value = templateBody(type, c);
+      },
+      copyFromCommBody() {
+        this.copyToClipboard(document.querySelector('#commForm [name="body"]').value);
+      },
+      closeCommDialog() { document.getElementById('commDialog').close(); },
+      deleteCommunication(id) {
+        if (!confirm('Delete this communication record?')) return;
+        this.state.communications = this.state.communications.filter(x => x.id !== id);
+        this.save();
+        this.render();
+      },
+      openFileDialog(id=null, presetClientId='') {
+        this.state.editingFileId = id;
+        const f = id ? this.state.files.find(x => x.id === id) : {
+          clientId: presetClientId || '', fileName: '', projectName: '', category: 'Contract', fileStatus: 'Draft', approvalNeeded: 'No', uploadedBy: '', dateAdded: today(), fileLink: '', notes: ''
+        };
+        document.getElementById('fileDialogTitle').textContent = id ? 'Edit File Record' : 'New File Record';
+        document.getElementById('fileForm').innerHTML = `
+          <div class="form-grid-3">
+            ${this.selectField('Client','clientId',this.state.clients.map(c => ({ value: c.id, label: c.clientName })),f.clientId,true)}
+            ${this.field('File Name','fileName',f.fileName)}
+            ${this.field('Project Name','projectName',f.projectName)}
+          </div>
+          <div class="form-grid-3">
+            ${this.selectField('Category','category',FILE_CATEGORIES,f.category)}
+            ${this.selectField('Status','fileStatus',FILE_STATUSES,f.fileStatus)}
+            ${this.selectField('Approval Needed','approvalNeeded',['Yes','No'],f.approvalNeeded)}
+          </div>
+          <div class="form-grid">
+            ${this.field('Uploaded By','uploadedBy',f.uploadedBy)}
+            ${this.field('Date Added','dateAdded',f.dateAdded,'date')}
+          </div>
+          ${this.field('File Link','fileLink',f.fileLink,'url')}
+          ${this.textareaField('Notes','notes',f.notes)}
+          <div class="notice">Naming rule: Client_Project_File_Version_Date. The old product failed here because file management felt like vague advice instead of a real tracked system.</div>
+          <div class="actions"><button type="submit" class="btn primary">Save File Record</button></div>
+        `;
+        document.getElementById('fileForm').onsubmit = e => {
+          e.preventDefault();
+          const data = Object.fromEntries(new FormData(e.target).entries());
+          if (!data.clientId) return alert('Select a client.');
+          if (!data.fileName.trim()) return alert('File name is required.');
+          if (id) Object.assign(this.state.files.find(x => x.id === id), data);
+          else this.state.files.push({ id: uid(), ...data });
+          this.save();
+          this.closeFileDialog();
+          this.render();
+        };
+        document.getElementById('fileDialog').showModal();
+      },
+      closeFileDialog() { document.getElementById('fileDialog').close(); },
+      deleteFile(id) {
+        if (!confirm('Delete this file record?')) return;
+        this.state.files = this.state.files.filter(x => x.id !== id);
+        this.save();
+        this.render();
+      },
+      copyToClipboard(text) {
+        navigator.clipboard.writeText(text).then(() => alert('Copied.'));
+      },
+      init() {
+        this.load();
+        this.render();
+        window.app = this;
+        document.addEventListener('keydown', e => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'n') {
+            e.preventDefault();
+            this.openClientDialog();
+          }
+        });
+      }
+    };
+
+    // top-level action bindings
+    document.addEventListener('click', e => {
+      const t = e.target;
+      if (t.id === 'exportDataBtn') app.exportData();
+    });
+
+    // inject top controls with import/export handling on every render by event delegation fallback
+    const originalRender = app.render.bind(app);
+    app.render = function() {
+      originalRender();
+      const heroHost = document.querySelector('.content');
+      if (heroHost && !document.getElementById('globalTopControls')) {
+        const panel = document.createElement('section');
+        panel.className = 'panel';
+        panel.id = 'globalTopControls';
+        panel.innerHTML = `
+          <div class="section-head">
+            <div>
+              <h2>Workspace controls</h2>
+              <p>Demo mode, import/export, and first-action shortcuts.</p>
+            </div>
+            <div class="actions">
+              <button class="btn ghost" onclick="app.seedDemo()">Load demo</button>
+              <button class="btn ghost" onclick="app.exportData()">Export data</button>
+              <label class="btn ghost" for="importInput">Import data</label>
+              <input id="importInput" type="file" accept="application/json" hidden />
+              <button class="btn primary" onclick="app.openClientDialog()">+ New Client</button>
+            </div>
+          </div>
+        `;
+        heroHost.prepend(panel);
+        document.getElementById('importInput').addEventListener('change', e => {
+          const file = e.target.files[0];
+          if (file) app.importData(file);
+          e.target.value = '';
+        });
+      }
+    };
+
+    app.init();
+  </script>
+</body>
+</html>
